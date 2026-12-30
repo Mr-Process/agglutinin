@@ -1,0 +1,49 @@
+// Copyright (c) 2026 NovaTerra Ventures LLC
+// SPDX-License-Identifier: MIT
+
+namespace blood_origin
+
+/// Report whether `candidate` (one word per name) is already covered by any
+/// catalog entry. Returns the matching catalog lines and a verdict line.
+pub fn audit(catalog: [str], candidate: str) -> Vec<str> {
+    let out: Vec<str> = Vec.new()
+    let needle = candidate.trim()
+    for entry in catalog {
+        let e = entry.trim()
+        if e != "" && (e == needle || e.starts_with(needle) || e.contains(needle)) {
+            out.push("covered by: ${e}")
+        }
+    }
+    if out.len() == 0 {
+        out.push("new: ${needle} is not in the catalog")
+    }
+    out
+}
+
+pub fn main() fails { std.sys.IoError, std.Malformed } {
+    provide { std.sys.Host } {
+        let args = std.os.args()
+        if args.len() < 2 {
+            std.sys.Stdio.write_out("usage: origin CATALOG.txt CANDIDATE\n")?
+            return
+        }
+        let text = std.sys.Fs.read_text(args[0])?
+        let catalog = text.lines()
+        for line in audit(catalog, args[1]) {
+            std.sys.Stdio.write_out("${line}\n")?
+        }
+    }
+}
+
+test "a known name is reported as covered" {
+    let catalog: Vec<str> = ["vein", "pulse", "transfuse"]
+    let hits = audit(catalog.view_of(), "pulse")
+    assert hits.len() == 1
+    assert hits[0].starts_with("covered by: pulse")
+}
+
+test "an unknown name is reported as new" {
+    let catalog: Vec<str> = ["vein", "pulse"]
+    let hits = audit(catalog.view_of(), "artery")
+    assert hits[0].starts_with("new: artery")
+}

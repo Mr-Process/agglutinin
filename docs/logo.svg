@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="112" height="112" viewBox="0 0 112 112" role="img" aria-label="agglutinin mark">
+  <rect width="112" height="112" rx="26" fill="#0a0b1e"/>
+  <rect x="2" y="2" width="108" height="108" rx="24" fill="none" stroke="#818cf8" stroke-width="2" opacity=".35"/>
+  <path d="M22 32 l20 24 -20 24" fill="none" stroke="#818cf8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M46 32 l20 24 -20 24" fill="none" stroke="#818cf8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="80" cy="56" r="6" fill="#818cf8"/>
+</svg>
